@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Churrascaria Porquinho de Ouro – O verdadeiro sabor do churrasco brasileiro em Fortaleza. Carnes selecionadas, delivery rápido e atendimento premium.">
+<meta name="keywords" content="churrascaria Fortaleza, churrasco premium, delivery Fortaleza, Porquinho de Ouro, carne selecionada">
+<title>Churrascaria Porquinho de Ouro | Fortaleza - CE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96D;
+    --gold-dark: #9A7A2E;
+    --black: #0A0A0A;
+    --black-soft: #111111;
+    --black-card: #151515;
+    --wine: #6B1A1A;
+    --wine-light: #8B2525;
+    --white: #F8F5EF;
+    --white-dim: rgba(248,245,239,0.85);
+    --gray: #2A2A2A;
+    --gray-light: #3A3A3A;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ======= SCROLLBAR ======= */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  /* ======= LOADER ======= */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--black);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--gold);
+    letter-spacing: 4px;
+    animation: pulse 1.5s ease infinite;
+  }
+  .loader-bar {
+    width: 200px; height: 2px;
+    background: var(--gray);
+    margin-top: 1.5rem; border-radius: 1px; overflow: hidden;
+  }
+  .loader-bar-inner {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    animation: loadBar 1.8s ease forwards;
+  }
+  @keyframes loadBar { to { width: 100%; } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ======= HEADER ======= */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1rem 4%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.4s ease;
+  }
+  header.scrolled {
+    padding: 0.7rem 4%;
+    background: rgba(10,10,10,0.95);
+    border-bottom-color: rgba(201,168,76,0.3);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 0.8rem;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    transition: transform 0.3s ease;
+  }
+  .logo:hover .logo-icon { transform: rotate(15deg) scale(1.05); }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 1px;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: 0.6rem; font-weight: 300;
+    color: var(--white-dim); letter-spacing: 3px;
+    text-transform: uppercase; margin-top: 2px;
+  }
+
+  nav { display: flex; align-items: center; gap: 2rem; }
+  nav a {
+    font-size: 0.75rem; font-weight: 500;
+    color: rgba(248,245,239,0.7);
+    text-decoration: none; letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative; padding-bottom: 3px;
+    transition: color 0.3s ease;
+  }
+  nav a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  nav a:hover { color: var(--gold); }
+  nav a:hover::after { width: 100%; }
+
+  .btn-whatsapp-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black);
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none; border-radius: 30px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    transition: all 0.3s ease;
+  }
+  .btn-whatsapp-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+  }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none; flex-direction: column;
+    gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-mobile {
+    display: none; position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,10,0.98);
+    backdrop-filter: blur(30px);
+    z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--white-dim);
+    text-decoration: none; letter-spacing: 2px;
+    transition: color 0.3s ease;
+  }
+  .nav-mobile a:hover { color: var(--gold); }
+
+  /* ======= HERO ======= */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1920&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom { from{transform:scale(1.05)} to{transform:scale(1.12)} }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10,10,10,0.6) 0%,
+      rgba(10,10,10,0.5) 40%,
+      rgba(10,10,10,0.75) 80%,
+      var(--black) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    text-align: center; padding: 0 5%;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 30px;
+    font-size: 0.65rem; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    background: rgba(201,168,76,0.08);
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.8s ease 0.6s both;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 300; color: rgba(248,245,239,0.75);
+    line-height: 1.8; max-width: 620px;
+    margin: 0 auto 2.5rem;
+    animation: fadeDown 0.8s ease 0.9s both;
+  }
+  .hero-buttons {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; flex-wrap: wrap;
+    animation: fadeDown 0.8s ease 1.2s both;
+  }
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+    color: var(--black);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+    transition: all 0.3s ease;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(201,168,76,0.5);
+  }
+  .btn-outline {
+    padding: 0.9rem 2.2rem;
+    background: transparent;
+    color: var(--white);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border-radius: 4px;
+    border: 1px solid rgba(248,245,239,0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    background: rgba(248,245,239,0.08);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: bounce 2s ease infinite;
+    opacity: 0.6;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ======= SECTION COMMONS ======= */
+  section { padding: 6rem 5%; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .section-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.2rem 0;
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ======= STATS BAR ======= */
+  .stats-bar {
+    background: linear-gradient(90deg, var(--wine) 0%, var(--wine-light) 50%, var(--wine) 100%);
+    padding: 1.5rem 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--gold); display: block;
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 2px;
+    color: rgba(248,245,239,0.7); text-transform: uppercase;
+  }
+
+  /* ======= SOBRE ======= */
+  #sobre { background: var(--black-soft); }
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .sobre-img-wrap {
+    position: relative;
+  }
+  .sobre-img {
+    width: 100%; border-radius: 4px;
+    aspect-ratio: 4/5; object-fit: cover;
+    display: block;
+    filter: saturate(0.9);
+  }
+  .sobre-img-frame {
+    position: absolute; inset: -15px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 6px; pointer-events: none;
+  }
+  .sobre-img-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 10px 40px rgba(201,168,76,0.4);
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--black); line-height: 1;
+  }
+  .badge-txt { font-size: 0.6rem; font-weight: 700; color: var(--black); letter-spacing: 1px; }
+
+  .sobre-text p {
+    font-size: 0.95rem; font-weight: 300;
+    color: rgba(248,245,239,0.75); line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+  .sobre-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .sobre-feat {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.8rem; color: rgba(248,245,239,0.8);
+  }
+  .feat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ======= DIFERENCIAIS ======= */
+  #diferenciais { background: var(--black); }
+  .diff-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0;
+  }
+  .diff-card {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px; padding: 2.2rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .diff-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .diff-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .diff-card:hover::before { opacity: 1; }
+  .diff-icon {
+    font-size: 2rem; margin-bottom: 1.2rem;
+    display: block;
+  }
+  .diff-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.7rem;
+  }
+  .diff-desc {
+    font-size: 0.82rem; color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ======= CARDÁPIO ======= */
+  #cardapio { background: var(--black-soft); }
+  .cardapio-header { text-align: center; margin-bottom: 3rem; }
+  .cardapio-tabs {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .tab-btn {
+    padding: 0.55rem 1.4rem;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: rgba(248,245,239,0.6);
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border-radius: 30px; cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+  }
+  .menu-section { display: none; }
+  .menu-section.active { display: grid; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem; max-width: 1200px; margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 6px; padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .menu-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+  }
+  .menu-card-emoji { font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--white);
+  }
+  .menu-item-desc {
+    font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;
+  }
+  .menu-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--gold); margin-top: auto; padding-top: 0.7rem;
+  }
+  .menu-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--wine);
+    color: var(--white); font-size: 0.6rem;
+    font-weight: 700; letter-spacing: 1px;
+    padding: 0.2rem 0.6rem; border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  /* ======= DELIVERY ======= */
+  #delivery {
+    background: linear-gradient(135deg, var(--wine) 0%, #3D0D0D 100%);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #delivery::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .delivery-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .delivery-icon { font-size: 4rem; margin-bottom: 1.5rem; display: block; }
+  .delivery-perks {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2rem; flex-wrap: wrap; margin: 2rem 0;
+  }
+  .delivery-perk {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem; color: rgba(248,245,239,0.85);
+  }
+  .perk-icon { font-size: 1.2rem; }
+
+  /* ======= GALERIA ======= */
+  #galeria { background: var(--black); }
+  .galeria-header { text-align: center; margin-bottom: 3rem; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 0.8rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .gal-item {
+    border-radius: 4px; overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gal-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gal-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    filter: saturate(0.85);
+  }
+  .gal-item:hover img { transform: scale(1.07); filter: saturate(1); }
+  .gal-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .gal-item:hover .gal-overlay { opacity: 1; }
+
+  /* ======= AVALIAÇÕES ======= */
+  #avaliacoes { background: var(--black-soft); }
+  .aval-header { text-align: center; margin-bottom: 3rem; }
+  .aval-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+  }
+  .aval-card {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 6px; padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .aval-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+  .aval-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .aval-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    color: rgba(248,245,239,0.82); line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .aval-text::before { content: '"'; color: var(--gold); font-size: 2rem; line-height: 0; vertical-align: -0.5rem; margin-right: 0.2rem; }
+  .aval-author { display: flex; align-items: center; gap: 0.8rem; }
+  .aval-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--wine));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--white); font-weight: 600;
+    flex-shrink: 0;
+  }
+  .aval-name { font-size: 0.82rem; font-weight: 600; color: var(--white); }
+  .aval-platform { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* ======= LOCALIZAÇÃO ======= */
+  #localizacao { background: var(--black); }
+  .loc-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 4rem; align-items: start;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .loc-info { padding-top: 1rem; }
+  .loc-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .loc-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .loc-detail-title { font-size: 0.7rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem; }
+  .loc-detail-text { font-size: 0.88rem; color: rgba(248,245,239,0.75); line-height: 1.7; }
+  .loc-map {
+    border-radius: 6px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .loc-map iframe {
+    width: 100%; height: 380px; border: none;
+    display: block; filter: saturate(0.8) contrast(1.05);
+  }
+
+  /* ======= FOOTER ======= */
+  footer {
+    background: #050505;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; max-width: 1200px; margin: 0 auto;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-brand {}
+  .footer-logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .footer-desc {
+    font-size: 0.82rem; color: var(--text-muted);
+    line-height: 1.8; margin-bottom: 1.5rem;
+  }
+  .footer-social { display: flex; gap: 0.8rem; }
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 0.9rem; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .social-btn:hover {
+    background: var(--gold); border-color: var(--gold);
+    color: var(--black); transform: translateY(-2px);
+  }
+  .footer-col h4 {
+    font-size: 0.7rem; letter-spacing: 3px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a {
+    font-size: 0.82rem; color: var(--text-muted);
+    text-decoration: none; transition: color 0.3s ease;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-col p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; }
+  .footer-bottom {
+    max-width: 1200px; margin: 2rem auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(136,136,136,0.6); }
+  .footer-credits { font-size: 0.75rem; color: rgba(136,136,136,0.4); }
+
+  /* ======= WHATSAPP FLOAT ======= */
+  .whatsapp-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 998;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
+  }
+  .wa-tooltip {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; padding: 0.7rem 1rem;
+    font-size: 0.75rem; color: var(--white-dim);
+    max-width: 200px; text-align: right;
+    opacity: 0; transform: translateX(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .whatsapp-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+  .wa-btn {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: waPulse 3s ease infinite;
+  }
+  .wa-btn:hover { transform: scale(1.12); }
+  .wa-btn svg { width: 30px; height: 30px; fill: white; }
+  @keyframes waPulse {
+    0%,100%{box-shadow:0 6px 30px rgba(37,211,102,0.4)}
+    50%{box-shadow:0 6px 50px rgba(37,211,102,0.7)}
+  }
+
+  /* ======= RESPONSIVE ======= */
+  @media (max-width: 1024px) {
+    .diff-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .sobre-grid { gap: 3rem; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 4rem 5%; }
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .btn-whatsapp-header span { display: none; }
+    .sobre-grid, .loc-grid { grid-template-columns: 1fr; }
+    .sobre-img-wrap { max-width: 400px; margin: 0 auto; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .galeria-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gal-item:first-child { grid-column: span 2; grid-row: span 1; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .stats-bar { gap: 1.5rem; }
+    .sobre-features { grid-template-columns: 1fr; }
+    .delivery-perks { flex-direction: column; gap: 1rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-buttons { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
+    .galeria-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gal-item:first-child { grid-column: span 1; }
+    .galeria-grid .gal-item { height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">🐷 Porquinho de Ouro</div>
+  <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float">
+  <div class="wa-tooltip">Faça seu pedido agora pelo WhatsApp!</div>
+  <a class="wa-btn" href="https://wa.me/5585985868235?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Churrascaria%20Porquinho%20de%20Ouro%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="navMobile">
+  <a href="#inicio" onclick="closeMobileNav()">Início</a>
+  <a href="#cardapio" onclick="closeMobileNav()">Cardápio</a>
+  <a href="#sobre" onclick="closeMobileNav()">Sobre</a>
+  <a href="#galeria" onclick="closeMobileNav()">Galeria</a>
+  <a href="#avaliacoes" onclick="closeMobileNav()">Avaliações</a>
+  <a href="#contato" onclick="closeMobileNav()">Contato</a>
+  <a href="https://wa.me/5585985868235?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Churrascaria%20Porquinho%20de%20Ouro%20e%20gostaria%20de%20fazer%20um%20pedido." style="color:var(--gold);margin-top:1rem;font-family:'Montserrat',sans-serif;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase">Pedir no WhatsApp</a>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#inicio" class="logo">
+    <div class="logo-icon">🐷</div>
+    <div class="logo-text">
+      <span class="logo-name">Porquinho de Ouro</span>
+      <span class="logo-sub">Churrascaria Premium</span>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#localizacao">Contato</a>
+  </nav>
+
+  <a class="btn-whatsapp-header" href="https://wa.me/5585985868235?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Churrascaria%20Porquinho%20de%20Ouro%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank">
+    📲 <span>Pedir no WhatsApp</span>
+  </a>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" style="padding:0">
+  <div id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⭐ Fortaleza · Ceará · Desde 2010</div>
+      <h1 class="hero-title">O verdadeiro sabor do<br><span>churrasco brasileiro</span></h1>
+      <p class="hero-sub">Carnes selecionadas, pratos completos, delivery e atendimento de qualidade em Fortaleza. Uma experiência gastronômica que você nunca vai esquecer.</p>
+      <div class="hero-buttons">
+        <a href="#cardapio" class="btn-primary">Ver Cardápio</a>
+        <a href="https://wa.me/5585985868235?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Churrascaria%20Porquinho%20de%20Ouro%20e%20gostaria%20de%20fazer%20um%20pedido." class="btn-outline" target="_blank">Pedir Agora</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Explorar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <span class="stat-num">+15</span>
+    <span class="stat-label">Anos de tradição</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">+5mil</span>
+    <span class="stat-label">Clientes satisfeitos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4.9★</span>
+    <span class="stat-label">Avaliação média</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">45min</span>
+    <span class="stat-label">Delivery expresso</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-grid reveal">
+    <div class="sobre-img-wrap">
+      <img class="sobre-img" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80" alt="Churrasco Porquinho de Ouro">
+      <div class="sobre-img-frame"></div>
+      <div class="sobre-img-badge">
+        <span class="badge-num">+15</span>
+        <span class="badge-txt">anos</span>
+      </div>
+    </div>
+    <div class="sobre-text">
+      <p class="section-label">Quem somos</p>
+      <h2 class="section-title">Tradição e sabor em cada brasa</h2>
+      <div class="section-divider"></div>
+      <p>Há mais de 15 anos, a <strong>Churrascaria Porquinho de Ouro</strong> é referência em Fortaleza quando o assunto é churrasco de qualidade. Nascemos da paixão pelo fogo, pela carne e pelo verdadeiro sabor brasileiro.</p>
+      <p>Trabalhamos com carnes nobres selecionadas, preparadas no ponto certo por churrasqueiros experientes que dominam a arte do fogo. Cada prato é entregue com o cuidado e o tempero que só a nossa equipe sabe fazer.</p>
+      <p>Seja para um almoço em família, uma confraternização ou um pedido delivery, o Porquinho de Ouro garante qualidade, sabor e atendimento que fazem você voltar sempre.</p>
+      <div class="sobre-features">
+        <div class="sobre-feat"><div class="feat-dot"></div>Carnes nobres selecionadas</div>
+        <div class="sobre-feat"><div class="feat-dot"></div>Ambiente familiar e acolhedor</div>
+        <div class="sobre-feat"><div class="feat-dot"></div>Churrasqueiros experientes</div>
+        <div class="sobre-feat"><div class="feat-dot"></div>Delivery rápido em Fortaleza</div>
+        <div class="sobre-feat"><div class="feat-dot"></div>Pratos completos e saborosos</div>
+        <div class="sobre-feat"><div class="feat-dot"></div>Atendimento personalizado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div style="text-align:center;margin-bottom:1rem" class="reveal">
+    <p class="section-label">Por que nos escolher</p>
+    <h2 class="section-title">Nossos diferenciais</h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+  </div>
+  <div class="diff-grid">
+    <div class="diff-card reveal">
+      <span class="diff-icon">🚴</span>
+      <h3 class="diff-title">Delivery Rápido</h3>
+      <p class="diff-desc">Entregamos em toda Fortaleza com agilidade e cuidado. Seu pedido quente e fresquinho na sua porta em até 45 minutos.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">🥩</span>
+      <h3 class="diff-title">Carnes Selecionadas</h3>
+      <p class="diff-desc">Trabalhamos apenas com cortes nobres e frescos, garantindo textura, suculência e sabor em cada mordida.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">👨‍👩‍👧</span>
+      <h3 class="diff-title">Ambiente Familiar</h3>
+      <p class="diff-desc">Um espaço acolhedor e seguro para toda a família, com atendimento caloroso e ambiente descontraído.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">⭐</span>
+      <h3 class="diff-title">Atendimento Premium</h3>
+      <p class="diff-desc">Nossa equipe está sempre pronta para oferecer a melhor experiência, do primeiro contato ao último garfo.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">🍽️</span>
+      <h3 class="diff-title">Pratos Completos</h3>
+      <p class="diff-desc">Porções generosas com guarnições que complementam o prato principal. Sai satisfeito é garantia nossa.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">🔥</span>
+      <h3 class="diff-title">Churrasco no Ponto Ideal</h3>
+      <p class="diff-desc">Domínio total do fogo e da brasa. Cada corte é preparado no ponto exato, respeitando o sabor e a textura da carne.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section id="cardapio">
+  <div class="cardapio-header reveal">
+    <p class="section-label">O que preparamos</p>
+    <h2 class="section-title">Nosso Cardápio</h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+    <p style="font-size:0.88rem;color:var(--text-muted);max-width:500px;margin:0 auto">Pratos preparados com ingredientes frescos e muito amor. Consulte preços atualizados pelo WhatsApp.</p>
+  </div>
+
+  <div class="cardapio-tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('sugestoes')">⭐ Sugestões</button>
+    <button class="tab-btn" onclick="switchTab('churrascos')">🥩 Churrascos</button>
+    <button class="tab-btn" onclick="switchTab('entradas')">🍟 Entradas</button>
+    <button class="tab-btn" onclick="switchTab('bebidas')">🍺 Bebidas</button>
+  </div>
+
+  <!-- SUGESTÕES -->
+  <div class="menu-section active menu-grid" id="tab-sugestoes">
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍗</div>
+      <span class="menu-badge">Popular</span>
+      <div class="menu-item-name">Galeto Completo</div>
+      <div class="menu-item-desc">Galeto grelhado na brasa, acompanhado de arroz, farofa e vinagrete. O clássico da casa.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍱</div>
+      <span class="menu-badge">Top</span>
+      <div class="menu-item-name">Completão</div>
+      <div class="menu-item-desc">Prato completo com carne, frango, arroz, feijão, macarrão, farofa e salada. Para aquecer a alma!</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🥩</div>
+      <div class="menu-item-name">Completão Carne</div>
+      <div class="menu-item-desc">Versão especial do completão com corte de carne nobre no ponto certo, acompanhamentos clássicos.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">👑</div>
+      <span class="menu-badge">Premium</span>
+      <div class="menu-item-name">Mega Completão</div>
+      <div class="menu-item-desc">O maior e mais completo da casa! Carne + frango + 6 acompanhamentos para quem está com fome de verdade.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+  </div>
+
+  <!-- CHURRASCOS -->
+  <div class="menu-section menu-grid" id="tab-churrascos">
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">👑</div>
+      <span class="menu-badge">Premium</span>
+      <div class="menu-item-name">Picanha</div>
+      <div class="menu-item-desc">A rainha dos churrascos. Corte nobre, suculento e com aquela crosta perfeita na brasa.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🥩</div>
+      <div class="menu-item-name">Contra Filé</div>
+      <div class="menu-item-desc">Macio, saboroso e grelhado no ponto ideal. Acompanha os melhores molhos da casa.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🌟</div>
+      <div class="menu-item-name">Carne de Sol</div>
+      <div class="menu-item-desc">Nordestina e irresistível. Nossa carne de sol é preparada artesanalmente e grelhada com amor.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍗</div>
+      <div class="menu-item-name">Frango Grelhado</div>
+      <div class="menu-item-desc">Frango temperado no segredo da casa, grelhado na brasa até dourar. Macio e saboroso.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍝</div>
+      <div class="menu-item-name">Filé à Parmegiana</div>
+      <div class="menu-item-desc">Filé empanado, coberto com molho de tomate caseiro e queijo gratinado. Um clássico perfeito.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🐟</div>
+      <div class="menu-item-name">Peixes</div>
+      <div class="menu-item-desc">Peixes frescos preparados na brasa ou fritos, ao estilo nordestino. Consulte os disponíveis do dia.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🦐</div>
+      <span class="menu-badge">Especial</span>
+      <div class="menu-item-name">Camarão</div>
+      <div class="menu-item-desc">Camarão grelhado ou ao bafo com temperos especiais. Entrada ou prato principal, sempre delicioso.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+  </div>
+
+  <!-- ENTRADAS -->
+  <div class="menu-section menu-grid" id="tab-entradas">
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍟</div>
+      <div class="menu-item-name">Batata Frita</div>
+      <div class="menu-item-desc">Crocante por fora e macia por dentro. A batata frita perfeita para acompanhar qualquer prato.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🫘</div>
+      <span class="menu-badge">Regional</span>
+      <div class="menu-item-name">Baião de Dois</div>
+      <div class="menu-item-desc">O clássico nordestino! Arroz, feijão verde, queijo coalho e temperos que fazem a diferença.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🥔</div>
+      <div class="menu-item-name">Macaxeira</div>
+      <div class="menu-item-desc">Macaxeira cozida ou frita, macia e temperada do jeito nordestino. Acompanhamento clássico!</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🧀</div>
+      <div class="menu-item-name">Queijo Coalho</div>
+      <div class="menu-item-desc">Queijo coalho grelhado na brasa até dourar. Crocante por fora, derretido por dentro. Imperdível!</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🌭</div>
+      <div class="menu-item-name">Linguiça</div>
+      <div class="menu-item-desc">Linguiça artesanal grelhada na brasa com temperos especiais. Para começar com o pé direito.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍚</div>
+      <div class="menu-item-name">Arroz</div>
+      <div class="menu-item-desc">Arroz soltinho e temperado na manteiga, preparado com o cuidado que você merece.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🥣</div>
+      <div class="menu-item-name">Purê</div>
+      <div class="menu-item-desc">Purê cremoso e aveludado de batata, feito na hora. O acompanhamento que eleva qualquer prato.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="menu-section menu-grid" id="tab-bebidas">
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🥤</div>
+      <div class="menu-item-name">Refrigerantes</div>
+      <div class="menu-item-desc">Coca-Cola, Guaraná, Sprite, Fanta e mais. Lata gelada ou garrafa. O clássico de sempre.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🧃</div>
+      <div class="menu-item-name">Sucos Naturais</div>
+      <div class="menu-item-desc">Sucos frescos de caju, goiaba, manga, laranja e muito mais. Saúde e sabor em cada gole!</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🍺</div>
+      <span class="menu-badge">Gelada!</span>
+      <div class="menu-item-name">Cervejas</div>
+      <div class="menu-item-desc">Diversas marcas nacionais e importadas. Skol, Brahma, Heineken, Budweiser e muito mais. Bem geladas!</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-emoji">🥃</div>
+      <div class="menu-item-name">Destilados</div>
+      <div class="menu-item-desc">Cachaça, whisky, vodka e outras opções premium para quem aprecia uma boa pedida.</div>
+      <div class="menu-item-price">Consultar</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem" class="reveal">
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1.2rem">Preços e disponibilidade sujeitos a alteração. Consulte-nos pelo WhatsApp!</p>
+    <a href="https://wa.me/5585985868235?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20os%20pre%C3%A7os%20do%20card%C3%A1pio." class="btn-primary" target="_blank">📋 Ver Preços no WhatsApp</a>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery">
+  <div class="delivery-content reveal">
+    <span class="delivery-icon">🛵</span>
+    <p class="section-label" style="text-align:center">Delivery Expresso</p>
+    <h2 class="section-title" style="text-align:center;color:var(--white)">Peça agora e receba<br><span style="color:var(--gold-light)">em até 45 minutos</span></h2>
+    <div class="section-divider" style="margin:1.2rem auto"></div>
+    <p style="font-size:0.9rem;color:rgba(248,245,239,0.75);text-align:center;line-height:1.8;max-width:500px;margin:0 auto">
+      Atendemos toda Fortaleza com entrega rápida e segura. Seu churrasco quentinho na sua porta!
+    </p>
+    <div class="delivery-perks">
+      <div class="delivery-perk"><span class="perk-icon">🔥</span> Comida quentinha</div>
+      <div class="delivery-perk"><span class="perk-icon">📦</span> Embalagem segura</div>
+      <div class="delivery-perk"><span class="perk-icon">⚡</span> Entrega expressa</div>
+      <div class="delivery-perk"><span class="perk-icon">📱</span> Pedido pelo WhatsApp</div>
+    </div>
+    <a href="https://wa.me/5585985868235?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Churrascaria%20Porquinho%20de%20Ouro%20e%20gostaria%20de%20fazer%20um%20pedido." class="btn-primary" target="_blank" style="display:inline-block;margin-top:1rem">
+      🛵 Fazer Pedido Agora
+    </a>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="galeria-header reveal">
+    <p class="section-label">Nossa Culinária</p>
+    <h2 class="section-title">Galeria de Sabores</h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+  </div>
+  <div class="galeria-grid reveal">
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=80" alt="Churrasco premium">
+      <div class="gal-overlay"></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Carnes na brasa">
+      <div class="gal-overlay"></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80" alt="Picanha">
+      <div class="gal-overlay"></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80" alt="Prato completo">
+      <div class="gal-overlay"></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Ambiente">
+      <div class="gal-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes">
+  <div class="aval-header reveal">
+    <p class="section-label">O que dizem nossos clientes</p>
+    <h2 class="section-title">Avaliações Reais</h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+    <p style="font-size:0.82rem;color:var(--text-muted)">⭐ 4.9 de 5 · Mais de 500 avaliações no Google</p>
+  </div>
+  <div class="aval-grid">
+    <div class="aval-card reveal">
+      <div class="aval-stars">★★★★★</div>
+      <p class="aval-text">Melhor churrascaria da região. A carne vem no ponto perfeito e o atendimento é impecável. Já fui várias vezes!</p>
+      <div class="aval-author">
+        <div class="aval-avatar">C</div>
+        <div>
+          <div class="aval-name">Carlos Mendes</div>
+          <div class="aval-platform">Google Maps · Fortaleza</div>
+        </div>
+      </div>
+    </div>
+    <div class="aval-card reveal">
+      <div class="aval-stars">★★★★★</div>
+      <p class="aval-text">Ambiente excelente e atendimento muito bom. A equipe é super atenciosa e o cardápio é completo. Super recomendo!</p>
+      <div class="aval-author">
+        <div class="aval-avatar">A</div>
+        <div>
+          <div class="aval-name">Ana Lima</div>
+          <div class="aval-platform">Google Maps · Fortaleza</div>
+        </div>
+      </div>
+    </div>
+    <div class="aval-card reveal">
+      <div class="aval-stars">★★★★★</div>
+      <p class="aval-text">O baião de dois é incrível! Nunca comi um tão saboroso. E a carne de sol então... sensacional! Virei cliente fiel.</p>
+      <div class="aval-author">
+        <div class="aval-avatar">R</div>
+        <div>
+          <div class="aval-name">Roberto Silva</div>
+          <div class="aval-platform">Google Maps · Fortaleza</div>
+        </div>
+      </div>
+    </div>
+    <div class="aval-card reveal">
+      <div class="aval-stars">★★★★★</div>
+      <p class="aval-text">Entrega rápida e comida muito saborosa! Pedi pelo WhatsApp e chegou quentinho antes do tempo estimado. Nota 10!</p>
+      <div class="aval-author">
+        <div class="aval-avatar">M</div>
+        <div>
+          <div class="aval-name">Mariana Costa</div>
+          <div class="aval-platform">Google Maps · Fortaleza</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao" style="background:var(--black-soft)">
+  <div style="text-align:center;margin-bottom:3rem" class="reveal">
+    <p class="section-label">Nos visite</p>
+    <h2 class="section-title">Onde Estamos</h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-info reveal">
+      <div class="loc-detail">
+        <div class="loc-icon">📍</div>
+        <div>
+          <div class="loc-detail-title">Endereço</div>
+          <div class="loc-detail-text">Av. Cel. Carvalho, 1432<br>Barra do Ceará<br>Fortaleza – CE · 60347-114</div>
+        </div>
+      </div>
+      <div class="loc-detail">
+        <div class="loc-icon">📞</div>
+        <div>
+          <div class="loc-detail-title">Telefone & WhatsApp</div>
+          <div class="loc-detail-text">
+            <a href="tel:+5585985868235" style="color:inherit;text-decoration:none">(85) 98586-8235</a><br>
+            <a href="https://wa.me/5585985868235" target="_blank" style="color:var(--gold);text-decoration:none">💬 Chamar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="loc-detail">
+        <div class="loc-icon">🕐</div>
+        <div>
+          <div class="loc-detail-title">Horário de Funcionamento</div>
+          <div class="loc-detail-text">
+            Seg a Sex: 11h às 23h<br>
+            Sábado: 11h às 00h<br>
+            Domingo: 11h às 22h
+          </div>
+        </div>
+      </div>
+      <div class="loc-detail">
+        <div class="loc-icon">📸</div>
+        <div>
+          <div class="loc-detail-title">Instagram</div>
+          <div class="loc-detail-text">
+            <a href="https://instagram.com/churrascariaporquinhodeouro" target="_blank" style="color:var(--gold);text-decoration:none">@churrascariaporquinhodeouro</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="loc-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.2938456!2d-38.5770!3d-3.7010!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwNDInMDMuNiJTIDM4wrAzNCczNy4yIlc!5e0!3m2!1spt-BR!2sbr!4v1680000000000!5m2!1spt-BR!2sbr"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Localização Churrascaria Porquinho de Ouro">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-name">🐷 Porquinho de Ouro</div>
+      <p class="footer-desc">Há mais de 15 anos levando o verdadeiro sabor do churrasco brasileiro para os fortalezenses. Qualidade, tradição e muito amor em cada prato.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/churrascariaporquinhodeouro" class="social-btn" target="_blank">📸</a>
+        <a href="https://wa.me/5585985868235" class="social-btn" target="_blank">💬</a>
+        <a href="tel:+5585985868235" class="social-btn">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#localizacao">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cardápio</h4>
+      <ul>
+        <li><a href="#cardapio">Sugestões da Casa</a></li>
+        <li><a href="#cardapio">Churrascos & Pratos</a></li>
+        <li><a href="#cardapio">Entradas & Guarnições</a></li>
+        <li><a href="#cardapio">Bebidas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>
+        Av. Cel. Carvalho, 1432<br>
+        Barra do Ceará, Fortaleza – CE<br><br>
+        <a href="tel:+5585985868235" style="color:var(--gold);text-decoration:none">(85) 98586-8235</a><br><br>
+        Seg–Sex: 11h–23h<br>
+        Sáb: 11h–00h<br>
+        Dom: 11h–22h
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Churrascaria Porquinho de Ouro. Todos os direitos reservados.</p>
+    <p class="footer-credits">Fortaleza, Ceará – Brasil 🇧🇷</p>
+  </div>
+</footer>
+
+<script>
+  // LOADER
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 2000);
+  });
+
+  // HEADER SCROLL
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE NAV
+  function toggleMobileNav() {
+    const nav = document.getElementById('navMobile');
+    const ham = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobileNav() {
+    document.getElementById('navMobile').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // CARDÁPIO TABS
+  function switchTab(tabName) {
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    event.target.classList.add('active');
+    // Re-trigger reveal for new items
+    setTimeout(() => {
+      document.querySelectorAll('.menu-section.active .reveal').forEach(el => {
+        el.classList.add('visible');
+      });
+    }, 50);
+  }
+
+  // SCROLL REVEAL
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // SMOOTH ANCHOR
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const headerH = document.getElementById('header').offsetHeight;
+        window.scrollTo({ top: target.offsetTop - headerH, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // PARALLAX HERO
+  window.addEventListener('scroll', () => {
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroBg) {
+      heroBg.style.transform = `scale(1.05) translateY(${window.scrollY * 0.25}px)`;
+    }
+  });
+</script>
+</body>
+</html>
